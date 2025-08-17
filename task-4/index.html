@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced CMS</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Enhanced CMS</h1>
+            <nav>
+                <ul>
+                    <li><a href="#" id="dashboard-link">Dashboard</a></li>
+                    <li><a href="#" id="view-content-link">Content</a></li>
+                    <li><a href="#" id="add-content-link">Add New</a></li>
+                    <li><a href="#" id="settings-link">Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container content-area">
+        <aside class="sidebar">
+            <div class="search-box">
+                <input type="text" id="content-search" placeholder="Search content...">
+            </div>
+            <h2>Content</h2>
+            <ul class="content-list" id="content-list">
+                <!-- Content items will be listed here -->
+            </ul>
+            <div class="content-categories">
+                <h3>Categories</h3>
+                <ul id="category-list">
+                    <li><a href="#" data-category="all">All Content</a></li>
+                    <li><a href="#" data-category="published">Published</a></li>
+                    <li><a href="#" data-category="draft">Drafts</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboard-view">
+                <h2>Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3>Total Content</h3>
+                        <p id="total-content">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Published</h3>
+                        <p id="published-content">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Drafts</h3>
+                        <p id="draft-content">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Last Updated</h3>
+                        <p id="last-updated">-</p>
+                    </div>
+                </div>
+                
+                <div class="recent-content">
+                    <h3>Recent Content</h3>
+                    <table class="content-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Status</th>
+                                <th>Last Updated</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-content-table">
+                            <!-- Recent content will be listed here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Content Display View -->
+            <div id="content-display" style="display: none;">
+                <h2 id="content-title-display"></h2>
+                <div class="content-meta">
+                    <span id="content-status-display"></span>
+                    <span id="content-date-display"></span>
+                </div>
+                <div class="content-body" id="content-body-display"></div>
+                <div class="content-actions">
+                    <button class="btn btn-primary" id="edit-content-btn">Edit</button>
+                    <button class="btn btn-danger" id="delete-content-btn">Delete</button>
+                </div>
+            </div>
+            
+            <!-- Content Editor View -->
+            <div id="content-editor" class="edit-form">
+                <div class="form-group">
+                    <label for="content-title">Title</label>
+                    <input type="text" id="content-title" class="form-control" placeholder="Enter title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="content-status">Status</label>
+                    <select id="content-status" class="form-control">
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="content-category">Category</label>
+                    <input type="text" id="content-category" class="form-control" placeholder="Enter category (optional)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="content-body">Content</label>
+                    <textarea id="content-body" class="form-control" placeholder="Enter your content here"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="featured-image">Featured Image URL</label>
+                    <input type="text" id="featured-image" class="form-control" placeholder="Enter image URL (optional)">
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-success" id="save-content">Save Content</button>
+                    <button class="btn btn-secondary" id="cancel-edit">Cancel</button>
+                    <button class="btn btn-danger" id="preview-content" style="float: right;">Preview</button>
+                </div>
+            </div>
+            
+            <!-- Settings View -->
+            <div id="settings-view" style="display: none;">
+                <h2>Settings</h2>
+                <div class="form-group">
+                    <label for="site-title">Site Title</label>
+                    <input type="text" id="site-title" class="form-control" value="Enhanced CMS">
+                </div>
+                <div class="form-group">
+                    <label for="site-description">Site Description</label>
+                    <textarea id="site-description" class="form-control" rows="3">A simple content management system</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="admin-email">Admin Email</label>
+                    <input type="email" id="admin-email" class="form-control" placeholder="admin@example.com">
+                </div>
+                <button class="btn btn-primary" id="save-settings">Save Settings</button>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast-notification"></div>
+    
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="delete-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirm Deletion</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p>Are you sure you want to delete this content? This action cannot be undone.</p>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-delete">Cancel</button>
+                <button class="btn btn-danger" id="confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Preview Modal -->
+    <div class="modal" id="preview-modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="preview-title">Preview</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="preview-content" style="padding: 1rem 0;">
+                <!-- Preview content will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="close-preview">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
